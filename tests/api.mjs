@@ -63,6 +63,8 @@ t('write rate limit kicks in (429)',last===429,String(last));
 r=await call(A,'/api/admin',{method:'POST',body:JSON.stringify({col:'opps',id:'o-testopp1'})});t('admin without key rejected',r.s===401);
 r=await call(A,'/api/admin',{method:'POST',headers:{'x-admin-key':'wrong'},body:JSON.stringify({col:'opps',id:'o-testopp1'})});t('admin wrong key rejected',r.s===401);
 r=await call(A,'/api/admin',{method:'POST',headers:{'x-admin-key':'testadmin'},body:JSON.stringify({col:'opps',id:'o-testopp1'})});t('admin can remove a listing',r.s===200);
+const statsUnauth=await call(A,'/api/admin');t('admin dashboard stats require key',statsUnauth.s===401);
+const statsAuth=await call(A,'/api/admin',{headers:{'x-admin-key':'testadmin'}});t('admin dashboard returns aggregate stats',statsAuth.s===200&&typeof statsAuth.b.metrics.uniqueVisitors==='number'&&!Object.prototype.hasOwnProperty.call(statsAuth.b,'interests'),JSON.stringify(statsAuth.b));
 const d2=await call(A,'/api/data');t('listing is gone after removal',d2.b.opps.length===0);
 const page=await fetch(B+'/');const html=await page.text();t('home page serves the app',page.status===200&&html.includes('/app.js'));
 const js=await fetch(B+'/app.js');t('app.js served',js.status===200);
