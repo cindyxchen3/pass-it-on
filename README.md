@@ -7,6 +7,9 @@ can't take, get matches near campus, and pass the rest to friends. **No log in.*
 - The app itself is a static page in `public/` (`index.html` + `app.js`)
 - Free to run: Supabase and Vercel both have free tiers
 
+Product vision, design system, rules and backlog: **`docs/VISION.md`**. GitHub Copilot reads
+`.github/copilot-instructions.md` automatically.
+
 ---
 
 ## Put it online (about 20 minutes, no coding)
