@@ -9,7 +9,6 @@ const SRC={Stanford:'Stanford',YC:'Y Combinator',VC:'Venture firm','Palo Alto':'
 const SCOPE_L={near:'Near Stanford',bay:'Whole Bay Area',all:'Everywhere'};
 const SCOPE_W={near:['campus','palo-alto','peninsula','remote','flex'],bay:['campus','palo-alto','peninsula','remote','flex','bay'],all:null};
 const PROX={campus:2,'palo-alto':2,peninsula:1.5,remote:1,flex:1,bay:.5,national:0};
-const GOALS={visitors:100,contributors:40,verified:60,noms:30,second:15,clicks:25};
 const CHECKED='2026-12-19';
 
 /* ---------- catalog ---------- */
@@ -673,31 +672,6 @@ function viewNom(){
       <h3 style="margin-top:1.6rem">Have one you can’t use?</h3><p class="muted">Passing it on unlocks more matches for you.</p><a class="btn primary" href="#pass">Pass one on</a>`:''}
   </section>`;
 }
-function viewStats(){
-  const cr=allOpps(),visitors=S.visits.length,contrib=new Set(S.opps.map(o=>o.addedBy)).size,
-    verified=cr.filter(o=>vstat(o.id).open>0).length,sent=S.noms.length,claimed=S.noms.filter(n=>n.status==='claimed').length,
-    second=new Set([...S.members.filter(m=>m.via==='nom'||m.via==='share').map(m=>m.id),...S.noms.filter(n=>n.status==='claimed').map(n=>n.claimedBy)]).size,clicks=S.clicks.length;
-  const M=[['Unique visitors',visitors,GOALS.visitors],['Contributors',contrib,GOALS.contributors],['Verified opportunities',verified,GOALS.verified],['Friend nominations',sent,GOALS.noms],['Second-generation users',second,GOALS.second],['Application link clicks',clicks,GOALS.clicks]];
-  const by=(arr,key)=>arr.reduce((m,x)=>{const k=x[key]||'organic';m[k]=(m[k]||0)+1;return m},{});
-  const vv=by(S.visits,'via'),mm=by(S.members,'via'),srcs=[...new Set([...Object.keys(vv),...Object.keys(mm)])];
-  const ab=['generic','personal'].map(v=>{const t=S.noms.filter(n=>n.variant===v);const c=t.filter(n=>n.status==='claimed').length;return[v,t.length,c]});
-  const ex=S.opps.reduce((m,o)=>{m[o.extracted||'rules']=(m[o.extracted||'rules']||0)+1;return m},{});
-  const avgEd=S.opps.length?(S.opps.reduce((s,o)=>s+(o.edits||0),0)/S.opps.length).toFixed(1):'0';
-  const slug=(S.linkName||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);
-  return `<section><h2>Experiment</h2><p class="muted">Live numbers against the 48-hour stretch goals. Goals, not promises. Paid acquisition so far: $0.</p>
-    <div class="cols" style="margin-top:1rem">${M.map(([t,v,g])=>`<div class="metric"><b>${v}</b><span>${t}, goal ${g}</span><div class="bar" role="progressbar" aria-valuenow="${Math.min(v,g)}" aria-valuemin="0" aria-valuemax="${g}" aria-label="${t}"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join('')}</div>
-    <h3 style="margin-top:2rem">Nomination conversion</h3><p class="muted">${sent?`${claimed} of ${sent} nominations claimed (${Math.round(claimed/sent*100)}%).`:'No nominations yet.'} Each sender is assigned one of two messages.</p>
-    <div class="tablewrap"><table><thead><tr><th>Message</th><th>Sent</th><th>Claimed</th><th>Rate</th></tr></thead><tbody>${ab.map(([v,s,c])=>`<tr><td>${v==='generic'?'A: generic invite':'B: personal favor'}</td><td>${s}</td><td>${c}</td><td>${s?Math.round(c/s*100)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>
-    <h3 style="margin-top:2rem">Where people came from</h3>
-    <div class="tablewrap" style="margin-top:.6rem"><table><thead><tr><th>Source</th><th>Visitors</th><th>Joined</th><th>Rate</th></tr></thead><tbody>${srcs.length?srcs.map(s=>`<tr><td>${esc(s==='nom'?'friend nomination':s==='share'?'shared listing link':s==='organic'?'organic':s.replace('ref:','link: '))}</td><td>${vv[s]||0}</td><td>${mm[s]||0}</td><td>${vv[s]?Math.round((mm[s]||0)/vv[s]*100)+'%':'—'}</td></tr>`).join(''):'<tr><td colspan="4">No visits recorded yet.</td></tr>'}</tbody></table></div>
-    <h3 style="margin-top:2rem">AI workflow</h3>
-    <p class="muted">${S.opps.length} student listings: ${ex.ai||0} read by Claude, ${ex.rules||0} by built-in rules. ${S.flags.length} “not a fit” flags on matches.</p>
-    ${S.owner?`<h3 style="margin-top:2rem">Channel links</h3><p class="muted">Give each group its own link to compare channels, for example one per dorm or student org.</p>
-      ${fld('Channel name','chan','linkName',S.linkName,'maxlength="24" placeholder="gsb-vc-club" autocomplete="off"')}
-      <div class="row"><code id="linkOut" style="word-break:break-all">${esc(baseUrl()+'#ref-'+(slug||'name'))}</code><button class="btn small" data-act="copylink">Copy</button></div>`:''}
-  </section>`;
-}
-
 /* ---------- render ---------- */
 function renderChrome(){
   document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.nav===S.view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -707,7 +681,7 @@ function renderChrome(){
 }
 function render(){
   const v=S.view;
-  $('#main').innerHTML=v==='foryou'?viewForYou():v==='pass'?viewPass():v==='board'?viewBoard():v==='bounties'?viewBounties():v==='mine'?viewMine():v==='experiment'?viewStats():v==='nom'?viewNom():v==='listing'?viewListing():'';
+  $('#main').innerHTML=v==='foryou'?viewForYou():v==='pass'?viewPass():v==='board'?viewBoard():v==='bounties'?viewBounties():v==='mine'?viewMine():v==='nom'?viewNom():v==='listing'?viewListing():'';
   renderChrome();S.justPassed=false;if(v==='listing')trackOpen();
   if(S.focusMain){S.focusMain=false;const h=$('#main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 }
@@ -765,7 +739,7 @@ function parseHash(){
   if(h.startsWith('nom-')){S.view='nom';S.nomId=h.slice(4).replace(/[^A-Za-z0-9_-]/g,'')}
   else if(h.startsWith('l-')){S.view='listing';S.listId=h.slice(2).replace(/[^A-Za-z0-9_-]/g,'')}
   else if(h.startsWith('ref-')){S.view='pass';const r=h.slice(4).replace(/[^A-Za-z0-9-]/g,'').slice(0,24);if(r)S.ref=r}
-  else S.view=['foryou','pass','board','bounties','mine','experiment'].includes(h)?h:'pass';
+  else S.view=['foryou','pass','board','bounties','mine'].includes(h)?h:'pass';
 }
 function firstArrival(){
   const h=location.hash.replace(/^#/,'');
