@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ec" />
+    <title>Pass It On — Stanford opportunity exchange</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23f5f3ec' stroke='%23b83a30' stroke-width='3'/%3E%3Ccircle cx='14' cy='20' r='5' fill='none' stroke='%23b83a30' stroke-width='2'/%3E%3Ccircle cx='26' cy='20' r='5' fill='none' stroke='%23b83a30' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Pass It On home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>Pass It On</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#opportunities">Opportunities</a>
+        <button id="howItWorks" type="button">How it works</button>
+      </nav>
+      <button class="post-button" id="openPost" type="button"><span>＋</span> Post an opportunity</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">STANFORD OPPORTUNITY EXCHANGE</p>
+          <h1>Good opportunities<br /><em>shouldn't go to waste.</em></h1>
+          <p class="lede">Pass on an internship or fellowship you can't take. Help someone else take the next step.</p>
+          <button class="hero-button" id="heroPost" type="button">Post an opportunity <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="pass-card card-one"><span class="card-icon">↗</span><small>SUMMER INTERNSHIP</small><strong>Got a better fit?</strong></div>
+          <div class="pass-card card-two"><span class="avatar-stack"><i></i><i></i><i></i></span><strong>Passed to 3 people</strong></div>
+          <div class="pass-arrow">PASS <span>→</span></div>
+        </div>
+      </section>
+
+      <section class="opportunities" id="opportunities">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">BROWSE OPPORTUNITIES</p>
+            <h2>Find your next step</h2>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+            <input id="searchInput" type="search" placeholder="Search opportunities" />
+          </label>
+        </div>
+
+        <div class="filters" id="filters" aria-label="Filter opportunities">
+          <button class="filter active" data-filter="All" type="button">All opportunities</button>
+          <button class="filter" data-filter="Internship" type="button">Internships</button>
+          <button class="filter" data-filter="Fellowship" type="button">Fellowships</button>
+          <button class="filter" data-filter="Research" type="button">Research</button>
+        </div>
+
+        <div class="listing-grid" id="listingGrid"></div>
+        <button class="load-more" id="loadMore" type="button">Load more opportunities <span>↓</span></button>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Pass It On</span></a>
+      <p>Made for Stanford students, not affiliated with Stanford University.</p>
+      <div><button id="footerHow" type="button">How it works</button><button id="privacy" type="button">Privacy</button></div>
+    </footer>
+
+    <div class="modal-backdrop" id="postModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+        <button class="modal-close" data-close="postModal" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">PASS IT FORWARD</p>
+        <h2 id="postTitle">Post an opportunity</h2>
+        <form id="postForm">
+          <label>Opportunity title<input name="title" required placeholder="e.g. Product Summer Internship" /></label>
+          <div class="form-row">
+            <label>Organization<input name="organization" required placeholder="Company or program" /></label>
+            <label>Type
+              <select name="type"><option>Internship</option><option>Fellowship</option><option>Research</option></select>
+            </label>
+          </div>
+          <label>Application link<input name="link" type="url" required placeholder="https://" /></label>
+          <label>Short description<textarea name="description" required rows="3" placeholder="What is the opportunity and who might be a good fit?"></textarea></label>
+          <button class="submit-button" type="submit">Post opportunity <span>→</span></button>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="howModal" aria-hidden="true">
+      <section class="modal how-modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+        <button class="modal-close" data-close="howModal" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">SIMPLE BY DESIGN</p>
+        <h2 id="howTitle">How it works</h2>
+        <ol class="steps">
+          <li><span>1</span><div><strong>Post what you can't take</strong><p>Share an opportunity you found but don't plan to pursue.</p></div></li>
+          <li><span>2</span><div><strong>Students discover it</strong><p>Browse by type or search for the role and organization.</p></div></li>
+          <li><span>3</span><div><strong>Someone takes the next step</strong><p>Opening the listing takes them straight to the application.</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
